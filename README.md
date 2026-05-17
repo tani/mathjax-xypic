@@ -31,8 +31,8 @@ This software is under development.
 <script>
   MathJax = {
     loader: {
-      load: ['[custom]/xypic.js'],
-      paths: {custom: 'https://cdn.jsdelivr.net/gh/tani/mathjax-xypic@4.0.0/build/'}
+      load: ['[custom]/xypic.min.js'],
+      paths: {custom: 'https://cdn.jsdelivr.net/npm/xypic@4.0.0/build/'}
     },
     tex: {
       packages: {'[+]': ['xypic']}
@@ -82,8 +82,8 @@ Create an HTML file with XyPic diagrams:
   <script>
     MathJax = {
       loader: {
-        load: ['[custom]/xypic.js'],
-        paths: {custom: 'https://cdn.jsdelivr.net/gh/tani/mathjax-xypic@4.0.0/build/'}
+        load: ['[custom]/xypic.min.js'],
+        paths: {custom: 'https://cdn.jsdelivr.net/npm/xypic@4.0.0/build/'}
       },
       tex: {
         packages: {'[+]': ['xypic']}
