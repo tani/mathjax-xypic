@@ -1,6 +1,7 @@
 /*************************************************************
  *
  *  Copyright (c) 2011-2021 Isao Sonobe <sonoisa@gmail.com>
+ *  Copyright (c) 2026 Masaya Taniguchi <masaya.taniguchi.phd@gmail.com>
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
  *  you may not use this file except in compliance with the License.
@@ -19,11 +20,11 @@
 // for DEBUGGING
 // import {} from "../util/EnableSourceMap.js";
 
-import {Configuration} from "mathjax-full/js/input/tex/Configuration.js";
-import {CommandMap, EnvironmentMap} from "mathjax-full/js/input/tex/SymbolMap.js";
-import BaseMethods from "mathjax-full/js/input/tex/base/BaseMethods.js";
-import ParseMethods from "mathjax-full/js/input/tex/ParseMethods.js";
-import TexParser from "mathjax-full/js/input/tex/TexParser.js";
+import {Configuration} from "@mathjax/src/js/input/tex/Configuration.js";
+import {CommandMap, EnvironmentMap} from "@mathjax/src/js/input/tex/TokenMap.js";
+import BaseMethods from "@mathjax/src/js/input/tex/base/BaseMethods.js";
+import ParseMethods from "@mathjax/src/js/input/tex/ParseMethods.js";
+import TexParser from "@mathjax/src/js/input/tex/TexParser.js";
 
 import createXypicError from "../core/XypicError.js";
 

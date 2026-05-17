@@ -1,6 +1,7 @@
 /*************************************************************
  *
  *  Copyright (c) 2011-2021 Isao Sonobe <sonoisa@gmail.com>
+ *  Copyright (c) 2026 Masaya Taniguchi <masaya.taniguchi.phd@gmail.com>
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
  *  you may not use this file except in compliance with the License.
@@ -16,9 +17,9 @@
  */
 
 
-import {CHTMLWrapper} from "mathjax-full/js/output/chtml/Wrapper.js";
-import {CHTMLWrappers} from "mathjax-full/js/output/chtml/Wrappers.js";
-import {BBox} from 'mathjax-full/js/util/BBox.js';
+import {ChtmlWrapper} from "@mathjax/src/js/output/chtml/Wrapper.js";
+import {ChtmlWrappers} from "@mathjax/src/js/output/chtml/Wrappers.js";
+import {BBox} from '@mathjax/src/js/util/BBox.js';
 
 import createXypicError from "../core/XypicError.js";
 import {xypicGlobalContext} from "../core/xypicGlobalContext.js";
@@ -78,7 +79,8 @@ export function CreateCHTMLWrapper(wrapper, wrappers) {
 			return wrapper;
 		}
 
-		toCHTML(parent) {
+		toCHTML(parents) {
+			const parent = Array.isArray(parents) ? parents[0] : parents;
 			const oldSvgForDebug = xypicGlobalContext.svgForDebug;
 			const oldSvgForTestLayout = xypicGlobalContext.svgForTestLayout;
 
@@ -166,7 +168,7 @@ export function CreateCHTMLWrapper(wrapper, wrappers) {
 				adaptor.append(parent.getElement(), thisRoot);
 
 				adaptor.setStyle(thisRoot, "color", svg.getCurrentColor());
-				textObjectWrapper.toCHTML(thisRoot);
+				textObjectWrapper.toCHTML([thisRoot]);
 
 				const origin = svg.getOrigin();
 				adaptor.setAttribute(thisRoot, "data-x", (c.x - halfW - origin.x + p * scale));
@@ -215,26 +217,26 @@ export function CreateCHTMLWrapper(wrapper, wrappers) {
 					const oldSvgForTestLayout = xypicGlobalContext.svgForTestLayout;
 					this._textObjects = [];
 					this.setupMeasure(this);
-		
+
 					const adaptor = this.adaptor;
-		
+
 					const t = xypicGlobalContext.measure.strokeWidth;
-		
+
 					const H = 1, D = 0, W = 1;
-		
+
 					const em2px = xypicGlobalContext.measure.em2px;
-		
+
 					const color = "black";
 					const svg = Graphics.createSVG(this, H, D, W, t, color, {
 						viewBox: [0, -em2px(H + D), em2px(W), em2px(H + D)].join(" "),
-						role: "img", 
+						role: "img",
 						focusable: false,
 						overflow: "visible"
 					});
-		
+
 					xypicGlobalContext.svgForDebug = svg;
 					xypicGlobalContext.svgForTestLayout = svg;
-		
+
 					const env = new Env();
 					const context = new DrawingContext(Shape.none, env);
 					xypicData.toShape(context);
@@ -247,7 +249,7 @@ export function CreateCHTMLWrapper(wrapper, wrappers) {
 
 				const shape = this.shape;
 				let box = shape.getBoundingBox();
-				
+
 				if (box !== undefined) {
 					box = new Frame.Rect(
 						0, 0,
@@ -286,7 +288,7 @@ export function CreateCHTMLWrapper(wrapper, wrappers) {
 		}
 
 		_toCHTML(parent) {
-			const chtml = this.standardCHTMLnode(parent);
+			const [chtml] = this.standardChtmlNodes([parent]);
 			this.cthml = chtml;
 			const adaptor = this.adaptor;
 
@@ -425,7 +427,7 @@ export function CreateCHTMLWrapper(wrapper, wrappers) {
 		}
 
 		_toCHTML(parent) {
-			const chtml = this.standardCHTMLnode(parent);
+			const [chtml] = this.standardChtmlNodes([parent]);
 			this.cthml = chtml;
 			this.adaptor.setStyle(chtml, "position", "relative");
 			this.adaptor.setStyle(chtml, "vertical-align", "0em");
@@ -441,6 +443,6 @@ export function CreateCHTMLWrapper(wrapper, wrappers) {
 	wrappers[CHTMLincludegraphics.prototype.kind] = CHTMLincludegraphics;
 }
 
-if (CHTMLWrapper !== undefined) {
-	CreateCHTMLWrapper(CHTMLWrapper, CHTMLWrappers);
+if (ChtmlWrapper !== undefined) {
+	CreateCHTMLWrapper(ChtmlWrapper, ChtmlWrappers);
 }

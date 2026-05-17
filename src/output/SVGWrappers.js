@@ -1,6 +1,7 @@
 /*************************************************************
  *
  *  Copyright (c) 2011-2021 Isao Sonobe <sonoisa@gmail.com>
+ *  Copyright (c) 2026 Masaya Taniguchi <masaya.taniguchi.phd@gmail.com>
  *
  *  Licensed under the Apache License, Version 2.0 (the "License");
  *  you may not use this file except in compliance with the License.
@@ -16,11 +17,11 @@
  */
 
 
-import {SVGWrapper} from "mathjax-full/js/output/svg/Wrapper.js";
-import {SVGWrappers} from "mathjax-full/js/output/svg/Wrappers.js";
+import {SvgWrapper} from "@mathjax/src/js/output/svg/Wrapper.js";
+import {SvgWrappers} from "@mathjax/src/js/output/svg/Wrappers.js";
 
 import createXypicError from "../core/XypicError.js";
-import {BBox} from 'mathjax-full/js/util/BBox.js';
+import {BBox} from '@mathjax/src/js/util/BBox.js';
 
 import {xypicGlobalContext} from "../core/xypicGlobalContext.js";
 import {AST} from "../input/XyNodes.js";
@@ -79,7 +80,8 @@ export function CreateSVGWrapper(wrapper, wrappers) {
 			return wrapper;
 		}
 
-		toSVG(parent) {
+		toSVG(parents) {
+			const parent = Array.isArray(parents) ? parents[0] : parents;
 			const oldSvgForDebug = xypicGlobalContext.svgForDebug;
 			const oldSvgForTestLayout = xypicGlobalContext.svgForTestLayout;
 
@@ -168,7 +170,7 @@ export function CreateSVGWrapper(wrapper, wrappers) {
 
 				adaptor.setAttribute(thisRoot, "stroke", svg.getCurrentColor());
 				adaptor.setAttribute(thisRoot, "fill", svg.getCurrentColor());
-				textObjectWrapper.toSVG(thisRoot);
+				textObjectWrapper.toSVG([thisRoot]);
 
 				const origin = svg.getOrigin();
 				adaptor.setAttribute(thisRoot, "data-x", (c.x - halfW - origin.x + p * scale));
@@ -281,7 +283,7 @@ export function CreateSVGWrapper(wrapper, wrappers) {
 		}
 
 		_toSVG(parent) {
-			const svgNode = this.standardSVGnode(parent);
+			const [svgNode] = this.standardSvgNodes([parent]);
 			this.svgNode = svgNode;
 			const adaptor = this.adaptor;
 
@@ -296,7 +298,7 @@ export function CreateSVGWrapper(wrapper, wrappers) {
 			const color = "black";
 			const svg = Graphics.createSVG(this, H, D, W, t, color, {
 				viewBox: [0, -em2px(H + D), em2px(W), em2px(H + D)].join(" "),
-				role: "img", 
+				role: "img",
 				focusable: false,
 				overflow: "visible"
 			});
@@ -431,7 +433,7 @@ export function CreateSVGWrapper(wrapper, wrappers) {
 		}
 
 		_toSVG(parent) {
-			const svgNode = this.standardSVGnode(parent);
+			const [svgNode] = this.standardSvgNodes([parent]);
 			this.svgNode = svgNode;
 			const fixedScale = this.fixed(1);
 			const img = this.svg("image", {
@@ -450,6 +452,6 @@ export function CreateSVGWrapper(wrapper, wrappers) {
 	wrappers[SVGincludegraphics.prototype.kind] = SVGincludegraphics;
 }
 
-if (SVGWrapper !== undefined) {
-	CreateSVGWrapper(SVGWrapper, SVGWrappers);
+if (SvgWrapper !== undefined) {
+	CreateSVGWrapper(SvgWrapper, SvgWrappers);
 }
